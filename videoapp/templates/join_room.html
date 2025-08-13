@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Room</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="join-room-container">
+        <h2>Join a Room</h2>
+        <form action="{% url 'join_room' %}" method="post">
+            {% csrf_token %}
+            <label for="roomID">Room Code:</label><br>
+            <input type="text" id="roomID" name="roomID" required><br><br>
+            <input type="submit" value="Join Room">
+        </form>
+    </div>
+</body>
+</html>
